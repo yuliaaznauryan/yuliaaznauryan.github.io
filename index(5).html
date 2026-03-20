@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yulia Aznauryan — L&D Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0F0F0F;
+    --card: #171717;
+    --card-hover: #1E1E1E;
+    --border: #2A2A2A;
+    --ink: #FAFAFA;
+    --muted: #888;
+    --subtle: #444;
+    --accent: #E8D5B0;
+    --accent2: #7EB8A0;
+    --accent3: #C48B6E;
+    --green: #4ADE80;
+    --radius: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Geist', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 16px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: rgba(23,23,23,0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 8px 6px 20px;
+    width: fit-content;
+  }
+
+  .nav-logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 15px;
+    color: var(--ink);
+    text-decoration: none;
+    margin-right: 12px;
+    white-space: nowrap;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 99px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--ink); background: var(--border); }
+
+  .nav-cta {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--bg);
+    background: var(--ink);
+    padding: 8px 18px;
+    border-radius: 99px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ── PAGE WRAP ── */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 24px 60px;
+  }
+
+  /* ── BENTO GRID ── */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    transition: background 0.25s, border-color 0.25s, transform 0.25s;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card:hover {
+    background: var(--card-hover);
+    border-color: #333;
+    transform: translateY(-2px);
+  }
+
+  /* ── CARD SPANS ── */
+  .c-7  { grid-column: span 7; }
+  .c-5  { grid-column: span 5; }
+  .c-4  { grid-column: span 4; }
+  .c-8  { grid-column: span 8; }
+  .c-6  { grid-column: span 6; }
+  .c-3  { grid-column: span 3; }
+  .c-12 { grid-column: span 12; }
+  .c-9  { grid-column: span 9; }
+
+  /* ── HERO CARD ── */
+  .hero-card {
+    grid-column: span 7;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #1A1A1A 0%, #141414 100%);
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+  }
+
+  .live-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-role {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 380px;
+    margin-bottom: 32px;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .htag {
+    font-size: 12px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 99px;
+  }
+
+  /* ── STATS CARD ── */
+  .stats-card {
+    grid-column: span 5;
+    min-height: 340px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+
+  .stats-card:hover { transform: none; }
+
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: background 0.25s, transform 0.25s;
+  }
+
+  .stat-box:hover { background: var(--card-hover); transform: translateY(-2px); }
+
+  .stat-n {
+    font-family: 'Instrument Serif', serif;
+    font-size: 52px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .stat-l {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .stat-box.accent-green { background: #0D2B1F; border-color: #1A4A33; }
+  .stat-box.accent-green .stat-n { color: var(--accent2); }
+  .stat-box.accent-warm { background: #2B1A0D; border-color: #4A2E1A; }
+  .stat-box.accent-warm .stat-n { color: var(--accent3); }
+  .stat-box.accent-cream { background: #2A2318; border-color: #3D3020; }
+  .stat-box.accent-cream .stat-n { color: var(--accent); }
+
+  /* ── ABOUT CARD ── */
+  .about-card {
+    grid-column: span 8;
+  }
+
+  .card-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--subtle);
+    margin-bottom: 20px;
+  }
+
+  .about-text {
+    font-family: 'Instrument Serif', serif;
+    font-size: 19px;
+    line-height: 1.75;
+    color: #CCC;
+  }
+
+  .about-text p + p { margin-top: 16px; }
+
+  /* ── SKILLS CARD ── */
+  .skills-card {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+    flex: 1;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #AAA;
+  }
+
+  .skill-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent2);
+    flex-shrink: 0;
+  }
+
+  /* ── LOCATION CARD ── */
+  .location-card {
+    grid-column: span 4;
+    background: #141C1A;
+    border-color: #1E302A;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .location-flag { font-size: 36px; margin-bottom: 12px; display: block; }
+
+  .location-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 28px;
+    color: var(--accent2);
+    margin-bottom: 6px;
+  }
+
+  .location-sub { font-size: 13px; color: var(--muted); }
+
+  .location-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--accent2);
+    background: rgba(126,184,160,0.1);
+    border: 1px solid rgba(126,184,160,0.2);
+    padding: 5px 12px;
+    border-radius: 99px;
+    margin-top: 20px;
+    width: fit-content;
+  }
+
+  /* ── PROJECTS CARD ── */
+  .projects-card { grid-column: span 12; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .project-tile {
+    background: #1A1A1A;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .project-tile::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    transform-origin: left;
+  }
+
+  .project-tile:hover { background: #222; transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+  .project-tile:hover::before { transform: scaleX(1); }
+  .project-tile[href="#"]:hover { transform: none; border-color: var(--border); box-shadow: none; }
+
+  .proj-visit {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.2s;
+    margin-top: auto;
+  }
+
+  .proj-visit { opacity: 1; }
+  .project-tile[href="#"] .proj-visit { opacity: 0; }
+
+  .proj-num { font-size: 11px; color: var(--subtle); letter-spacing: 1px; }
+
+  .proj-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 18px;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .proj-meta { font-size: 12px; color: var(--muted); line-height: 1.5; flex: 1; }
+
+  .proj-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .proj-tag {
+    font-size: 10px;
+    color: var(--subtle);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 99px;
+  }
+
+  .proj-arrow {
+    font-size: 14px;
+    color: var(--subtle);
+    align-self: flex-end;
+    transition: all 0.2s;
+  }
+
+  .project-tile:hover .proj-arrow { color: var(--accent); transform: translateX(3px) translateY(-3px); }
+
+  /* ── CASE STUDIES ── */
+  .cases-card { grid-column: span 12; }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .case-tile {
+    background: #1A1A1A;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 24px;
+    transition: all 0.25s;
+  }
+
+  .case-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 24px; }
+
+  .case-tile:hover { background: #1E1E1E; border-color: #333; }
+
+  .case-num { font-size: 11px; color: var(--subtle); letter-spacing: 1px; margin-bottom: 20px; }
+
+  .case-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 19px;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+
+  .case-metric-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .case-metric {
+    font-family: 'Instrument Serif', serif;
+    font-size: 40px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .case-metric-label { font-size: 12px; color: var(--muted); }
+
+  .case-link {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent2);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: gap 0.2s;
+  }
+  .case-link:hover { gap: 8px; }
+
+  /* ── PARTNERS ── */
+  .partners-wrap {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .partner-tile {
+    background: #1A1A1A;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    flex: 1;
+    min-width: 200px;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .partner-tile:hover { background: #202020; border-color: #333; }
+
+  .partner-emoji { font-size: 28px; }
+
+  .partner-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 17px;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .partner-type { font-size: 12px; color: var(--muted); }
+
+  /* ── CONTACT CARD ── */
+  .contact-card {
+    grid-column: span 12;
+    background: #141414;
+    min-height: 360px;
+  }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    height: 100%;
+  }
+
+  .contact-heading {
+    font-family: 'Instrument Serif', serif;
+    font-size: 36px;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .contact-heading em { font-style: italic; color: var(--accent); }
+
+  .contact-sub {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 480px;
+  }
+
+  .contact-links { display: flex; flex-direction: column; gap: 0; }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .contact-link:hover { color: var(--accent2); }
+  .contact-link:hover .cl-arrow { color: var(--accent2); transform: translateX(3px); }
+
+  .cl-label { font-size: 10px; color: var(--subtle); letter-spacing: 1px; display: block; margin-bottom: 2px; }
+  .cl-arrow { color: var(--subtle); transition: all 0.2s; font-size: 16px; }
+
+  /* ── MINI CARD ── */
+  .mini-card {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .mini-quote {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: #666;
+    line-height: 1.5;
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .mini-footer {
+    font-size: 12px;
+    color: var(--subtle);
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card, .stat-box, .project-tile, .case-tile, .partner-tile {
+    animation: fadeIn 0.6s ease backwards;
+  }
+
+  /* staggered delays */
+  .bento > *:nth-child(1) { animation-delay: 0.05s; }
+  .bento > *:nth-child(2) { animation-delay: 0.1s; }
+  .bento > *:nth-child(3) { animation-delay: 0.15s; }
+  .bento > *:nth-child(4) { animation-delay: 0.2s; }
+  .bento > *:nth-child(5) { animation-delay: 0.25s; }
+  .bento > *:nth-child(6) { animation-delay: 0.3s; }
+  .bento > *:nth-child(7) { animation-delay: 0.35s; }
+  .bento > *:nth-child(8) { animation-delay: 0.4s; }
+  .bento > *:nth-child(9) { animation-delay: 0.45s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { width: calc(100% - 32px); border-radius: 16px; }
+    .nav-links { display: none; }
+    .page { padding: 88px 16px 48px; }
+    .bento { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hero-card, .stats-card, .about-card, .skills-card, .location-card,
+    .projects-card, .cases-card, .contact-card, .mini-card,
+    .c-3, .c-4, .c-5, .c-6, .c-7, .c-8, .c-9, .c-12 { grid-column: span 2; }
+    .stats-card { display: grid; grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr 1fr; }
+    .cases-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 560px) {
+    .bento { grid-template-columns: 1fr; }
+    .hero-card, .stats-card, .about-card, .skills-card, .location-card,
+    .projects-card, .cases-card, .contact-card, .mini-card { grid-column: span 1; }
+    .projects-grid, .cases-grid { grid-template-columns: 1fr; }
+    .stats-card { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Yulia Aznauryan</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="#partners">Partners</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in touch</a>
+</nav>
+
+<div class="page">
+<div class="bento">
+
+  <!-- HERO CARD -->
+  <div class="card hero-card">
+    <div>
+      <div class="hero-eyebrow">
+        <span class="live-dot"></span>
+        Open to opportunities
+      </div>
+      <h1 class="hero-name">Yulia<br><em>Aznauryan</em></h1>
+      <p class="hero-role">L&amp;D Program Manager designing training programs that grow with your business — across IT companies, tech academies, and international markets.</p>
+    </div>
+    <div class="hero-tags">
+      <span class="htag">Learning &amp; Development</span>
+      <span class="htag">EdTech</span>
+      <span class="htag">IT Sector</span>
+      <span class="htag">2021 – Present</span>
+    </div>
+  </div>
+
+  <!-- STATS GRID -->
+  <div class="stats-card">
+    <div class="stat-box accent-cream">
+      <div class="stat-n">5+</div>
+      <div class="stat-l">Years Experience</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-n">450</div>
+      <div class="stat-l">Employees Trained</div>
+    </div>
+    <div class="stat-box accent-green">
+      <div class="stat-n">127</div>
+      <div class="stat-l">Academy Students</div>
+    </div>
+    <div class="stat-box accent-warm">
+      <div class="stat-n">6</div>
+      <div class="stat-l">Countries Managed</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="card about-card" id="about">
+    <div class="card-label">About me</div>
+    <div class="about-text">
+      <p>I'm a Learning &amp; Development Program Manager with over five years of experience in the IT and EdTech sectors.</p>
+      <p>From managing the Sourcemind Academy end-to-end across three countries, to running organization-wide L&amp;D for 450+ employees at Webb Fontaine, I bring both strategic vision and hands-on execution to training programs.</p>
+      <p>I'm based in Yerevan, Armenia, and open to remote or relocation opportunities worldwide.</p>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="card skills-card">
+    <div class="card-label">Core Skills</div>
+    <div class="skills-list">
+      <div class="skill-item"><span class="skill-dot"></span>L&amp;D Program Design &amp; Delivery</div>
+      <div class="skill-item"><span class="skill-dot"></span>Training Needs Analysis</div>
+      <div class="skill-item"><span class="skill-dot"></span>LMS Administration <span style="font-size:11px;color:var(--subtle);">(Cornerstone, Articulate, Genially)</span></div>
+      <div class="skill-item"><span class="skill-dot"></span>Instructional Design &amp; eLearning</div>
+      <div class="skill-item"><span class="skill-dot"></span>Academy Operations</div>
+      <div class="skill-item"><span class="skill-dot"></span>Trainer Recruitment &amp; Contracts</div>
+      <div class="skill-item"><span class="skill-dot"></span>Marketing Campaign Strategy</div>
+    </div>
+  </div>
+
+  <!-- LOCATION -->
+  <div class="card location-card">
+    <div>
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--subtle);margin-bottom:12px;">Based in</div>
+      <div class="location-name">Yerevan</div>
+      <div class="location-sub">Armenia</div>
+    </div>
+    <div class="location-badge">
+      <span class="live-dot" style="width:6px;height:6px;"></span>
+      Open to remote &amp; relocation
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="card projects-card" id="work">
+    <div class="card-label">Training programs</div>
+    <div class="projects-grid">
+
+      <a href="https://www.linkedin.com/company/76121782/admin/page-posts/published/" target="_blank" class="project-tile">
+        <span class="proj-num">01</span>
+        <div class="proj-name">Sourcemind Academy</div>
+        <div class="proj-meta">Armenia · Benin · Guinea — Full end-to-end academy management</div>
+        <div class="proj-tags"><span class="proj-tag">Academy Operations</span><span class="proj-tag">Multi-country</span></div>
+        <span class="proj-visit">Visit page →</span>
+      </a>
+
+      <a href="https://www.linkedin.com/posts/webb-fontaine_webbfontaine-cybersecuritymonth-ctf-ugcPost-7251950243850637316-U7g6?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAB9EvMIBQfU4OnZDreH8hGNSVIsoFf-wDvs" target="_blank" class="project-tile">
+        <span class="proj-num">02</span>
+        <div class="proj-name">Capture the Flag — Cybersecurity</div>
+        <div class="proj-meta">Engineers, QA &amp; DevOps</div>
+        <div class="proj-tags"><span class="proj-tag">Cybersecurity</span><span class="proj-tag">Gamification</span></div>
+        <span class="proj-visit">Visit page →</span>
+      </a>
+
+      <a href="https://view.genially.com/68dce12a3469ac8cf4707ad5" target="_blank" class="project-tile">
+        <span class="proj-num">03</span>
+        <div class="proj-name">Instructional Design Sample</div>
+        <div class="proj-meta">Genially — Interactive eLearning sample</div>
+        <div class="proj-tags"><span class="proj-tag">Instructional Design</span><span class="proj-tag">eLearning</span></div>
+        <span class="proj-visit">Visit page →</span>
+      </a>
+
+      <a href="https://share.eu.articulate.com/Qu-oEqBuUjwiWB6_sBjqM" target="_blank" class="project-tile">
+        <span class="proj-num">04</span>
+        <div class="proj-name">Instructional Design Sample</div>
+        <div class="proj-meta">Articulate — Interactive eLearning sample</div>
+        <div class="proj-tags"><span class="proj-tag">Instructional Design</span><span class="proj-tag">Articulate</span></div>
+        <span class="proj-visit">Visit page →</span>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- CASE STUDIES -->
+  <div class="card cases-card" id="cases">
+    <div class="card-label">Case studies</div>
+    <div class="cases-grid">
+
+      <div class="case-tile">
+        <div class="case-num">CASE 01</div>
+        <div class="case-title">Scaling L&amp;D for 450 Employees</div>
+        <div class="case-desc">Designed end-to-end L&amp;D programs, conducted organization-wide TNA, and transitioned 50% of classroom sessions into scalable eLearning modules.</div>
+        <div class="case-metric-row">
+          <span class="case-metric">50%</span>
+          <span class="case-metric-label">Sessions Digitized</span>
+        </div><a href="https://www.linkedin.com/posts/webb-fontaine_webb-fontaine-webb-tv-with-yulia-aznauryan-activity-7306271126106660865-UmTY?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAB9EvMIBQfU4OnZDreH8hGNSVIsoFf-wDvs" target="_blank" class="case-link">View on LinkedIn →</a>
+      </div>
+
+      <div class="case-tile">
+        <div class="case-num">CASE 02</div>
+        <div class="case-title">Running Sourcemind Academy Across 3 Countries</div>
+        <div class="case-desc">Managed a training academy across Armenia, Benin &amp; Guinea — from trainer recruitment and legal contracts to marketing and closing ceremonies.</div>
+        <div class="case-metric-row">
+          <span class="case-metric">73</span>
+          <span class="case-metric-label">Graduates</span>
+        </div><a href="https://sourcemind.com/" target="_blank" class="case-link">View Academy →</a>
+      </div>
+
+      <div class="case-tile">
+        <div class="case-num">CASE 03</div>
+        <div class="case-title">Building a 50+ Trainer Network at Ardy Academy</div>
+        <div class="case-desc">Coordinated the full course creation lifecycle for 50+ trainers across 12 departments — from instructional design through LMS deployment and quality review.</div>
+        <div class="case-metric-row">
+          <span class="case-metric">50+</span>
+          <span class="case-metric-label">Trainers Managed</span>
+        </div><a href="https://ardy.am/en/" target="_blank" class="case-link">View Academy →</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PARTNERS -->
+  <div class="card c-12" id="partners">
+    <div class="card-label">Companies &amp; partners</div>
+    <div class="partners-wrap">
+      <div class="partner-tile">
+        <span class="partner-emoji">🏢</span>
+        <div>
+          <div class="partner-name">Webb Fontaine</div>
+          <div class="partner-type">IT / Trade Tech</div>
+        </div>
+      </div>
+      <div class="partner-tile">
+        <span class="partner-emoji">🎓</span>
+        <div>
+          <div class="partner-name">Sourcemind Academy</div>
+          <div class="partner-type">Tech Academy</div>
+        </div>
+      </div>
+      <div class="partner-tile">
+        <span class="partner-emoji">📚</span>
+        <div>
+          <div class="partner-name">Ardy Academy</div>
+          <div class="partner-type">EdTech</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="card contact-card c-12" id="contact">
+    <div class="contact-inner">
+      <div>
+        <h2 class="contact-heading">Let's work<br><em>together</em></h2>
+        <p class="contact-sub">Open to L&amp;D roles, consultancy projects, and managing educational programs, especially in EdTech, or international development. Based in Yerevan, open to remote and relocation.</p>
+      </div>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/yulia-a-0aa82b127/" target="_blank" class="contact-link">
+          <div><span class="cl-label">LinkedIn</span>linkedin.com/in/yulia-a-0aa82b127</div>
+          <span class="cl-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  </div>
+
+</div>
+</div>
+
+</body>
+</html>
